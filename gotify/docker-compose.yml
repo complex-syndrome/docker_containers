@@ -1,0 +1,14 @@
+services:
+  gotify:
+    container_name: gotify
+    image: gotify/server
+    networks:
+      - proxied  # 80
+    environment:
+      GOTIFY_DEFAULTUSER_PASS: 'admin'
+    volumes:
+      - ./data:/app/data
+
+networks:
+  proxied:
+    external: true

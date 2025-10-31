@@ -1,0 +1,20 @@
+services:
+  code-server-playground:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: code-server-playground
+    environment:
+      - DOCKER_USER=${USER}
+      - TZ=Etc/UTC
+      - PASSWORD=${PASSWORD}
+      - SUDO_PASSWORD=${SUDO_PASSWORD}
+      - DEFAULT_WORKSPACE=/config/playground
+    volumes:
+      - ./config:/config
+      - ./config/playground:/config/playground
+    networks:
+      - proxied
+    restart: unless-stopped
+
+networks:
+  proxied:
+    external: true

@@ -1,0 +1,26 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    volumes:
+      - ./config/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - proxied
+    restart: unless-stopped
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok_tunnel
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+      - NGROK_DOMAIN=${NGROK_DOMAIN}
+    command: http nginx:80
+    depends_on:
+      - nginx
+    networks:
+      - proxied
+    restart: unless-stopped
+
+networks:
+  proxied:
+    external: true

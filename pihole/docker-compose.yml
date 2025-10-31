@@ -1,0 +1,31 @@
+# More info at https://github.com/pi-hole/docker-pi-hole/ and https://docs.pi-hole.net/
+services:
+  pihole:
+    hostname: pihole
+    container_name: pihole
+    image: pihole/pihole:latest
+    networks:
+      ipvlan0:
+        ipv4_address: ${ipv4_address} # Enable promiscuous mode for ipvlan (systemd create new oneshot service)
+    ports:      
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "67:67/udp"
+    environment:
+      TZ: 'Asia/Singapore'
+      FTLCONF_webserver_api_password: ${FTLCONF_webserver_api_password}
+      FTLCONF_dns_listeningMode: 'all'
+      FTL_NO_HISTORY: true
+    volumes:
+      - './config:/etc/pihole'
+    cap_add:
+      - NET_ADMIN # Required if you are using Pi-hole as your DHCP server, else not needed
+    restart: unless-stopped
+    # https://discourse.pi-hole.net/t/disable-query-logging-does-not-stop-all-logging/13300/9
+
+networks:
+  ipvlan0:
+    external: true
+# docker network create -d ipvlan --subnet=192.168.0.0/24 --gateway=192.168.0.1 -o parent=wlan0 -o ipvlan_mode=l2 ipvlan0

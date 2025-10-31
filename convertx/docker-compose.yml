@@ -1,0 +1,17 @@
+services:
+  convertx:
+    image: ghcr.io/c4illin/convertx
+    container_name: convertx
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    # networks:
+    #   - proxied  # 3000 -- Can't connect to its api when reverse proxied
+    environment:
+      - HTTP_ALLOWED=true
+    volumes:
+      - ./data:/app/data
+
+# networks:
+#   proxied:
+#     external: true
